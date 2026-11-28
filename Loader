@@ -47,7 +47,7 @@ task.wait(0.3)
 
 if LocalPlayer then
     local kickReason = copied
-        and ("[Dyntic Hub] Skedz Hub has rebranded to Dyntic Hub! New script copied to clipboard, paste & run: " .. NEW_LOADSTRING)
-        or ("[Dyntic Hub] Skedz Hub has rebranded to Dyntic Hub! Please use the new script (also in F9): " .. NEW_LOADSTRING)
+        and "[Dyntic Hub] Skedz Hub has rebranded to Dyntic Hub! New script copied to your clipboard. Paste & execute it to continue!"
+        or "[Dyntic Hub] Skedz Hub has rebranded to Dyntic Hub! Copy the new script from F9 console or github.com/Dyntic/Hub."
     LocalPlayer:Kick(kickReason)
 end
