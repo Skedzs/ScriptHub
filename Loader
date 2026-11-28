@@ -1,1 +1,29 @@
-loadstring(game:HttpGet("https://vault.pandauth.com/vss/e17bb0d1aa0be271"))()
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
+
+local NEW_LOADSTRING = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/dyntic/Hub/main/Loader"))()'
+local copied = false
+
+local clipFn = (type(setclipboard) == "function" and setclipboard)
+    or (type(toclipboard) == "function" and toclipboard)
+    or (type(Clipboard) == "table" and type(Clipboard.set) == "function" and Clipboard.set)
+    or nil
+
+if clipFn then
+    local ok = pcall(clipFn, NEW_LOADSTRING)
+    if ok then
+        copied = true
+    end
+end
+
+warn("[Dyntic Hub] Skedz Hub has rebranded to Dyntic Hub!")
+warn("[Dyntic Hub] New loadstring:", NEW_LOADSTRING)
+
+task.wait(0.25)
+
+if LocalPlayer then
+    local kickReason = copied
+        and "\n[Dyntic Hub]\nSkedz Hub has rebranded to Dyntic Hub!\n\nThe new loadstring has been copied to your clipboard.\nPlease paste and execute the new script.\n\n" .. NEW_LOADSTRING
+        or "\n[Dyntic Hub]\nSkedz Hub has rebranded to Dyntic Hub!\n\nPlease use the new loadstring (also printed in F9 console):\n" .. NEW_LOADSTRING
+    LocalPlayer:Kick(kickReason)
+end
