@@ -1,7 +1,7 @@
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
 
-local NEW_LOADSTRING = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/dyntic/Hub/main/Loader"))()'
+local NEW_LOADSTRING = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Dyntic/Hub/main/Loader"))()'
 
 local function copyToClipboard(text)
     local env = (type(getgenv) == "function" and getgenv()) or _G
