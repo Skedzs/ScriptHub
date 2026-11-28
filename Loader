@@ -1,29 +1,53 @@
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
 
-local NEW_LOADSTRING = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Dyntic/Hub/main/Loader"))()'
-local copied = false
+local NEW_LOADSTRING = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/dyntic/Hub/main/Loader"))()'
 
-local clipFn = (type(setclipboard) == "function" and setclipboard)
-    or (type(toclipboard) == "function" and toclipboard)
-    or (type(Clipboard) == "table" and type(Clipboard.set) == "function" and Clipboard.set)
-    or nil
-
-if clipFn then
-    local ok = pcall(clipFn, NEW_LOADSTRING)
-    if ok then
-        copied = true
+local function copyToClipboard(text)
+    local env = (type(getgenv) == "function" and getgenv()) or _G
+    local function tryCopy(fn)
+        if type(fn) == "function" then
+            local ok = pcall(fn, text)
+            if ok then
+                return true
+            end
+        end
+        return false
     end
+
+    if tryCopy(setclipboard) or tryCopy(toclipboard) or tryCopy(set_clipboard) or tryCopy(writeclipboard) then
+        return true
+    end
+    if type(Clipboard) == "table" and tryCopy(Clipboard.set) then
+        return true
+    end
+    if type(syn) == "table" and tryCopy(syn.write_clipboard) then
+        return true
+    end
+    if type(env) == "table" then
+        if tryCopy(env.setclipboard) or tryCopy(env.toclipboard) or tryCopy(env.set_clipboard) or tryCopy(env.writeclipboard) then
+            return true
+        end
+        if type(env.Clipboard) == "table" and tryCopy(env.Clipboard.set) then
+            return true
+        end
+        if type(env.syn) == "table" and tryCopy(env.syn.write_clipboard) then
+            return true
+        end
+    end
+    return false
 end
+
+local copied = copyToClipboard(NEW_LOADSTRING)
 
 warn("[Dyntic Hub] Skedz Hub has rebranded to Dyntic Hub!")
 warn("[Dyntic Hub] New loadstring:", NEW_LOADSTRING)
 
-task.wait(0.25)
+task.wait(0.3)
 
 if LocalPlayer then
     local kickReason = copied
-        and "\n[Dyntic Hub]\nSkedz Hub has rebranded to Dyntic Hub!\n\nThe new loadstring has been copied to your clipboard.\nPlease paste and execute the new script.\n\n" .. NEW_LOADSTRING
-        or "\n[Dyntic Hub]\nSkedz Hub has rebranded to Dyntic Hub!\n\nPlease use the new loadstring (also printed in F9 console):\n" .. NEW_LOADSTRING
+        and ("[Dyntic Hub] Skedz Hub has rebranded to Dyntic Hub! New script copied to clipboard, paste & run: " .. NEW_LOADSTRING)
+        or ("[Dyntic Hub] Skedz Hub has rebranded to Dyntic Hub! Please use the new script (also in F9): " .. NEW_LOADSTRING)
     LocalPlayer:Kick(kickReason)
 end
